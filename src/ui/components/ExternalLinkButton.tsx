@@ -16,7 +16,6 @@ export const ExternalLinkButton: React.FC<ExternalLinkButtonProps> = ({
   const [feedback, setFeedback] = React.useState<'idle' | 'success' | 'error'>('idle');
 
   const handleClick = async () => {
-    // ✅ ИСПРАВЛЕНО: блокируем повторные клики, когда НЕ idle
     if (feedback !== 'idle') return;
 
     try {

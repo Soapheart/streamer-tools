@@ -1,9 +1,10 @@
 import { AppSettings, PartialSettings } from "../../shared/types";
+import { CategoryId } from "../config/categories";
 
 export type AppCategory = 'music' | 'chat' | 'auction' | 'general' | 'about';
 
 export interface DashboardState {
-    activeCategory: AppCategory;
+    activeCategory: CategoryId;
     settings: AppSettings;
     sidebarCollapsed: boolean;
     setActiveCategory: (category: AppCategory) => void;

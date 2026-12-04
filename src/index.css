@@ -1,4 +1,90 @@
 @import "tailwindcss";
+@import "@fontsource/golos-text/400.css";
+@import "@fontsource/golos-text/500.css";
+@import "@fontsource/golos-text/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+
+@theme {
+  /* Типографика */
+  --font-golos: 'Golos Text', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Поверхности (Слои для Discord-style) */
+  --color-surface: #111111;           /* Глубокий фон окна */
+  --color-surface-raised: #18181b;    /* Карточки, сайдбар */
+  --color-surface-hover: #27272a;     /* Ховер элементов */
+  --color-surface-overlay: rgba(24, 24, 27, 0.85); /* Для backdrop-blur */
+
+  /* Текст */
+  --color-text-primary: #fafafa;      /* Основной текст */
+  --color-text-secondary: #a1a1aa;    /* Подписи, лейблы */
+  --color-text-muted: #71717a;        /* Хинты, неактивный текст */
+
+  /* Границы */
+  --color-border-subtle: #27272a;     /* Тонкие границы */
+  --color-border-strong: #52525b;     /* Активные границы, фокус */
+
+  /* Акцент (Фиолетовый Streamer Tools) */
+  --color-accent: #9333ea;            /* Primary purple */
+  --color-accent-hover: #7e22ce;      /* Hover state */
+  --color-accent-subtle: rgba(147, 51, 234, 0.15); /* Фон активного элемента */
+
+  /* Радиусы и тени */
+  --radius-sm: 0.375rem;  /* 6px */
+  --radius-md: 0.5rem;    /* 8px */
+  --radius-lg: 0.75rem;   /* 12px */
+  --radius-xl: 1rem;      /* 16px */
+  
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  --header-height: 88px;
+  --tabs-sticky-offset: var(--header-height);
+}
+
+
+@layer base {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-subtle);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-border-strong); 
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-subtle) transparent;
+  }
+}
+
+/* Глобальные стили для применения шрифта */
+body {
+  font-family: var(--font-golos);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+/* Утилита для моноширинных чисел/кода */
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums; /* Выравнивает цифры по ширине */
+}
+
+@utility scrollbar-gutter-stable {
+  scrollbar-gutter: stable;
+}
 
 body {
   font-family:

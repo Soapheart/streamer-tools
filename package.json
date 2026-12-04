@@ -54,6 +54,8 @@
     "vite": "^5.4.21"
   },
   "dependencies": {
+    "@fontsource/golos-text": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
     "@twurple/api": "^8.2.0",
     "@twurple/auth": "^8.2.0",
     "@twurple/chat": "^8.2.0",
@@ -65,6 +67,7 @@
     "electron-squirrel-startup": "^1.0.1",
     "electron-store": "^11.0.2",
     "express": "^5.2.1",
+    "lucide-react": "^1.87.0",
     "node-vibrant": "^4.0.4",
     "react-router-dom": "^7.13.1",
     "tailwind-merge": "^3.5.0",

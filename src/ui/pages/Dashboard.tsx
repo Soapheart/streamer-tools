@@ -1,10 +1,10 @@
 import React from 'react';
 import { Sidebar } from '../components/sidebar/Sidebar';
-import { SettingsPanel } from '../components/settings/SettingsPanel';
+import { CategoryView } from '../components/settings/CategoryView';
 
 export const Dashboard: React.FC = () => (
-  <div className="flex h-screen bg-gray-900 text-white">
+  <div className="flex h-screen w-screen overflow-hidden bg-surface text-primary font-golos text-white">
     <Sidebar />
-    <SettingsPanel />
+    <CategoryView />
   </div>
 );
