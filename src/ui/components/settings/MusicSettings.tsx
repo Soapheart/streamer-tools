@@ -7,6 +7,7 @@ import { MusicWidgetConfig, MusicCaptureMethod, ContentPack } from '../../../sha
 import { WIDGET_URLS } from '../../../shared/widgetUrls';
 import { THEME_PRESETS, ThemePreset } from '../../../shared/themes';
 import { CATEGORIES } from '../../config/categories';
+import { Copy, Lightbulb, Puzzle, RefreshCw, TriangleExclamationPoint } from 'lucide-react';
 
 type IntegrationKey = keyof MusicWidgetConfig['integrations'];
 
@@ -96,14 +97,14 @@ export const MusicSettings: React.FC = () => {
           <ExternalLinkButton
             url="https://chromewebstore.google.com/detail/your-extension-id"
             label="Установить расширение"
-            icon={<span>🧩</span>}
+            icon={<Puzzle />}
             action="open"
             variant="primary"
           />
           <ExternalLinkButton
             url={WIDGET_URLS.music}
             label="Скопировать ссылку на виджет"
-            icon={<span>🎷</span>}
+            icon={<Copy />}
             action="copy"
             variant="secondary"
           />
@@ -117,13 +118,13 @@ export const MusicSettings: React.FC = () => {
           onChange={(e) => handleCaptureMethodChange(e.target.value as MusicCaptureMethod)}
           className="w-full bg-surface-hover text-text-primary rounded-lg px-3 py-2.5 border border-border-strong focus:ring-2 focus:ring-accent focus:border-transparent outline-none transition-all"
         >
-          <option value="auto">🔄 Автоматически (Рекомендуется)</option>
-          <option value="extension">🌐 Только браузер (Расширение Legacy)</option>
+          <option value="auto"><RefreshCw /> Автоматически (Рекомендуется)</option>
+          <option value="extension"><RefreshCw /> Только браузер (Расширение Legacy)</option>
           {systemInfo?.supportedMethods.includes('winrt') && (
-            <option value="winrt">💻 Системный (Windows Media)</option>
+            <option value="winrt"><RefreshCw /> Системный (Windows Media)</option>
           )}
           {systemInfo?.supportedMethods.includes('mpris') && (
-            <option value="mpris">🐧 Системный (Linux MPRIS)</option>
+            <option value="mpris"><RefreshCw /> Системный (Linux MPRIS)</option>
           )}
         </select>
         <p className="text-xs text-text-muted mt-2">
@@ -149,7 +150,7 @@ export const MusicSettings: React.FC = () => {
           
           {!extensionStatus.connected && (
             <div className="flex items-start gap-2 p-3 bg-yellow-500/10 border border-yellow-500/20 rounded-lg text-yellow-400 text-sm">
-              <span>⚠️</span>
+              <span><TriangleExclamationPoint color="#F59E0B" /></span>
               <span>Расширение не подключено. Установите его и откройте браузер.</span>
             </div>
           )}
@@ -315,7 +316,7 @@ export const MusicSettings: React.FC = () => {
             </select>
             {loadingAnimations && <p className="text-xs text-text-muted mt-2 animate-pulse">Загрузка пакетов анимаций...</p>}
             {!loadingAnimations && availableAnimations.length === 0 && (
-              <p className="text-xs text-yellow-400 mt-2">⚠️ Не найдено ни одного пакета анимаций</p>
+              <p className="text-xs text-yellow-400 mt-2"><TriangleExclamationPoint color="#F59E0B" /> Не найдено ни одного пакета анимаций</p>
             )}
           </div>
 
@@ -340,8 +341,8 @@ export const MusicSettings: React.FC = () => {
           </div>
         </div>
       </Card>
-      <div className="bg-accent-subtle/30 border border-accent/20 rounded-xl p-4 flex items-start gap-3">
-        <span className="text-lg shrink-0">💡</span>
+      <div className="bg-accent-subtle/30 border border-accent/20 rounded-xl p-4 flex items-center gap-3">
+        <Lightbulb size={32} color="#F59E0B" />
         <p className="text-sm text-text-secondary leading-relaxed">
           <strong className="text-text-primary">Размер виджета</strong> настраивается непосредственно в OBS: 
           кликните правой кнопкой по источнику → «Трансформировать» 

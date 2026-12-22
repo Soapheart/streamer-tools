@@ -7,6 +7,7 @@ import { ChatWidgetConfig, ChatSource } from '../../../shared/types';
 import { WIDGET_URLS } from '../../../shared/widgetUrls';
 import { THEME_PRESETS, ThemePreset } from '../../../shared/themes';
 import { CATEGORIES } from '../../config/categories';
+import { Copy, Lightbulb, CircleLetterY, CircleLetterT, CircleLetterV } from 'lucide-react';
 
 
 export const ChatSettings: React.FC = () => {
@@ -96,7 +97,7 @@ export const ChatSettings: React.FC = () => {
           <ExternalLinkButton
             url={WIDGET_URLS?.chat || 'http://127.0.0.1:3000/widgets/chat/index.html'}
             label="Скопировать ссылку на виджет"
-            icon={<span>💬</span>}
+            icon={<Copy />}
             action="copy"
             variant="secondary"
           />
@@ -207,13 +208,13 @@ export const ChatSettings: React.FC = () => {
       <Card title="Добавить платформу">
         <div className="flex gap-3 flex-wrap">
           <button disabled className="flex items-center gap-2 px-4 py-2.5 bg-accent-subtle/30 text-accent border border-accent/20 rounded-lg cursor-not-allowed opacity-70">
-            <span>🟣</span> Twitch (Активно)
+            <CircleLetterT /> Twitch (Активно)
           </button>
           <button disabled className="flex items-center gap-2 px-4 py-2.5 bg-surface-hover text-text-muted border border-border-subtle rounded-lg cursor-not-allowed">
-            <span>🔴</span> YouTube
+            <CircleLetterY /> YouTube
           </button>
           <button disabled className="flex items-center gap-2 px-4 py-2.5 bg-surface-hover text-text-muted border border-border-subtle rounded-lg cursor-not-allowed">
-            <span>🔵</span> VK Play
+            <CircleLetterV /> VK Play
           </button>
         </div>
       </Card>
@@ -370,8 +371,9 @@ export const ChatSettings: React.FC = () => {
         <p className="text-xs text-text-muted mt-2">Большие значения могут снизить производительность браузера в OBS.</p>
       </Card>
 
-      <div className="bg-accent-subtle/30 border border-accent/20 rounded-xl p-4 flex items-start gap-3">
-        <span className="text-lg shrink-0">💡</span>
+
+      <div className="bg-accent-subtle/30 border border-accent/20 rounded-xl p-4 flex items-center gap-3">
+        <Lightbulb size={32} color="#F59E0B" />
         <p className="text-sm text-text-secondary leading-relaxed">
           <strong className="text-text-primary">Совет:</strong> На активных каналах рекомендуется включать скрытие команд и ботов, 
           чтобы не засорять эфир служебными сообщениями и сэкономить ресурсы ПК.
@@ -397,12 +399,12 @@ export const ChatSettings: React.FC = () => {
       </div>
 
       {/* Глобальная подсказка про OBS */}
-      <div className="bg-surface-raised/50 border border-border-subtle rounded-xl p-4 flex items-start gap-3 mt-8">
-        <span className="text-lg shrink-0">💡</span>
+      <div className="bg-accent-subtle/30 border border-accent/20 rounded-xl p-4 flex items-center gap-3">
+        <Lightbulb size={32} color="#F59E0B" />
         <p className="text-sm text-text-secondary leading-relaxed">
           <strong className="text-text-primary">Размер виджета</strong> настраивается непосредственно в OBS: 
           кликните правой кнопкой по источнику → «Трансформировать» 
-          или потяните за красные углы в предпросмотре. Рекомендуемая ширина: 400-600px.
+          или потяните за углы в предпросмотре сцены.
         </p>
       </div>
     </div>
